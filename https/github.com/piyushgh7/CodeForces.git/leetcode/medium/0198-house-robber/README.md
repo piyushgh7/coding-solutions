@@ -43,8 +43,8 @@ Total amount you can rob = 2 + 9 + 1 = 12.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.2 MB (beats 68.77%)  
-**Submitted:** 2026-12-29T17:59:21.957Z  
+**Memory:** 41.9 MB (beats 90.64%)  
+**Submitted:** 2026-12-29T18:00:49.933Z  
 
 ```java
 class Solution {
@@ -54,16 +54,18 @@ class Solution {
 
         if (n == 1) return nums[0];
 
-        dp[0] = nums[0];
-        dp[1] = Math.max(nums[0], nums[1]);
+        int prev2 = nums[0];
+        int prev = Math.max(nums[0], nums[1]);
 
         for (int i = 2; i < n; i++) {
-            int loot = nums[i] + dp[i - 2];
-            int noloot = dp[i - 1];
-            dp[i] = Math.max(loot, noloot);
+            int loot = nums[i] + prev2;
+            int noloot = prev;
+            prev2 = prev;
+            prev = Math.max(loot, noloot);
+
         }
-        return dp[n - 1];
-        
+        return prev;
+
     }
 }
 ```
