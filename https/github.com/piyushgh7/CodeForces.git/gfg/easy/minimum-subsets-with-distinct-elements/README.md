@@ -19,28 +19,29 @@ Explanation: Since the element 3 appears twice, at least two subsets are require
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0.11 s  
+**Language:** Java  
+**Runtime:** 0.25 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-29T08:29:02.538Z  
+**Submitted:** 2026-12-29T08:30:28.708Z  
 
-```cpp
+```java
 
 class Solution {
-public:
-    int minSubsets(vector<int>& arr) {
-        unordered_map<int, int> freq;
+    public int minSubsets(int[] arr) {
+        HashMap<Integer, Integer> map = new HashMap<>();
 
         int ans = 0;
 
-        for (int x : arr) {
-            freq[x]++;
-            ans = max(ans, freq[x]);
+        for (int num : arr) {
+            int freq = map.getOrDefault(num, 0) + 1;
+            map.put(num, freq);
+
+            ans = Math.max(ans, freq);
         }
 
         return ans;
     }
-};
+}
 
 ```
 
