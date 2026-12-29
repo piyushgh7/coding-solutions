@@ -20,9 +20,9 @@ Explanation: Since the element 3 appears twice, at least two subsets are require
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.14 s  
+**Runtime:** 0.11 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-28T18:40:33.935Z  
+**Submitted:** 2026-12-29T08:29:02.538Z  
 
 ```cpp
 
